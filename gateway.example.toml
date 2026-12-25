@@ -1,0 +1,25 @@
+# Copy to gateway.toml. Create keys with: llm-gateway new-key
+
+cache_seconds = 3600     # 0 turns the cache off
+cache_entries = 1000
+timeout_seconds = 120    # per model attempt
+
+[clients.web-app]
+key_sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+requests_per_minute = 60
+daily_budget_usd = 5.00
+
+# Models are tried in order when one is overloaded, failing or timing out.
+[routes.default]
+models = ["claude-opus-5-6", "claude-sonnet-5-6"]
+effort = "medium"
+
+[routes.fast]
+models = ["claude-haiku-5-5"]
+effort = "low"
+
+# US dollars per million tokens. Check current prices before relying on these.
+[prices]
+claude-opus-5-6 = { input = 4.00, output = 20.00 }
+claude-sonnet-5-6 = { input = 2.00, output = 10.00 }
+claude-haiku-5-5 = { input = 0.10, output = 0.50 }  # prompts up to 100K tokens
